@@ -291,9 +291,19 @@ export default function Home() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-start justify-between gap-2 mb-1">
                               <h4 className="font-semibold text-foreground">{doctor.name}</h4>
-                              {index === 0 && userLocation && (
-                                <Badge variant="default" className="flex-shrink-0">الأقرب</Badge>
-                              )}
+                              <div className="flex items-center gap-2 flex-shrink-0">
+                                {(doctor as any).distance !== undefined && (
+                                  <Badge variant="outline" className="text-xs">
+                                    {(doctor as any).distance < 1 
+                                      ? `${Math.round((doctor as any).distance * 1000)} م`
+                                      : `${(doctor as any).distance.toFixed(1)} كم`
+                                    }
+                                  </Badge>
+                                )}
+                                {index === 0 && userLocation && (
+                                  <Badge variant="default">الأقرب</Badge>
+                                )}
+                              </div>
                             </div>
                             <Badge variant="secondary" className="mb-2">{doctor.specialty}</Badge>
                             <div className="space-y-1 text-sm text-muted-foreground">

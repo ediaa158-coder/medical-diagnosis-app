@@ -222,12 +222,26 @@ export async function registerRoutes(
       // Also update the response with Arabic specialties
       analysis.recommendedSpecialties = arabicSpecialties;
 
-      // Sort doctors by distance if user location provided
+      // Filter and sort doctors by distance if user location provided
+      const MAX_DISTANCE_KM = 50; // Maximum distance in kilometers
+      
       if (latitude !== undefined && longitude !== undefined && typeof latitude === "number" && typeof longitude === "number") {
+        // Calculate distance for each doctor
         doctors = doctors.map((doc) => ({
           ...doc,
           distance: calculateDistance(latitude, longitude, doc.latitude, doc.longitude),
-        })).sort((a, b) => (a as any).distance - (b as any).distance);
+        }));
+        
+        // Filter doctors within MAX_DISTANCE_KM
+        const nearbyDoctors = doctors.filter((doc) => (doc as any).distance <= MAX_DISTANCE_KM);
+        
+        // If we have nearby doctors, use them; otherwise show closest 5
+        if (nearbyDoctors.length > 0) {
+          doctors = nearbyDoctors.sort((a, b) => (a as any).distance - (b as any).distance);
+        } else {
+          // No nearby doctors, show the closest 5 with a note
+          doctors = doctors.sort((a, b) => (a as any).distance - (b as any).distance).slice(0, 5);
+        }
       }
 
       res.json({ analysis, doctors });
