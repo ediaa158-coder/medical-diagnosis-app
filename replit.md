@@ -4,6 +4,18 @@
 
 This is an Arabic-language medical symptom diagnosis application that allows users to describe their symptoms and receive AI-powered analysis with potential conditions, recommended medical specialties, and nearby doctors. The platform includes a public-facing symptom analysis interface and an admin dashboard for managing doctor records.
 
+## روابط المشروع (Project Links)
+
+📱 **رابط المستخدمين** (Public):
+```
+https://doctorai100.replit.app/
+```
+
+🔐 **رابط الأدمن** (Admin - Secret):
+```
+https://doctorai100.replit.app/admin
+```
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
