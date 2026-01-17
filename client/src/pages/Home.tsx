@@ -16,11 +16,9 @@ import {
   Star,
   Activity,
   Heart,
-  Shield,
-  Settings
+  Shield
 } from "lucide-react";
 import type { Doctor, SymptomAnalysis } from "@shared/schema";
-import { Link } from "wouter";
 
 interface AnalysisResult {
   analysis: SymptomAnalysis;
@@ -100,11 +98,9 @@ export default function Home() {
             </div>
             <h1 className="text-xl font-bold text-foreground">طبيبك</h1>
           </div>
-          <Link href="/admin">
-            <Button variant="ghost" size="icon" data-testid="link-admin">
-              <Settings className="w-5 h-5" />
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Heart className="w-5 h-5 text-primary" />
+          </div>
         </div>
       </header>
 
